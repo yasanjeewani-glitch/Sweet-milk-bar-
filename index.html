@@ -35,8 +35,24 @@ footer{background:var(--g);color:#fff;margin-top:40px;padding:24px 0}footer a{co
 .wa{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#1f8f4e;color:#fff;padding:14px 18px;border-radius:30px;font-weight:700;text-decoration:none;z-index:9;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 #t{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:#1d2b22;color:#fff;padding:12px 20px;border-radius:10px;z-index:99;display:none;max-width:90%}
 .adm header,.adm footer,.adm .wa{display:none}.adm .bar{background:var(--g);color:#fff;padding:12px 0}.login{max-width:420px;padding-top:30px}.login>*{margin-bottom:12px;display:block}
+
+/* Sweet Milk Bar: gentle motion and micro-interactions */
+@keyframes smbRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes smbPop{0%{transform:scale(.94)}65%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes smbToast{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.card,.cats a,.tiles .pimg{transition:transform .22s ease,box-shadow .22s ease}
+.card:hover,.cats a:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(20,55,35,.10)}
+.btn,button,.chip{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.btn:hover,button:hover,.chip:hover{filter:brightness(1.04);transform:translateY(-2px)}
+.btn:active,button:active,.chip:active{transform:scale(.97)}
+.logo span{display:inline-block;animation:smbPop .7s ease both}
+#t{animation:smbToast .22s ease both}
+.reveal{animation:smbRise .55s cubic-bezier(.2,.7,.2,1) both}
+#soundToggle{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:10px;padding:8px 11px;font:600 14px system-ui;cursor:pointer;white-space:nowrap}
+#soundToggle[aria-pressed="true"]{background:var(--y);color:#1d2b22;border-color:var(--y)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style></head><body>
-<header><div class="w"><a class="logo" href="#home">SWEET <span>MILK</span> BAR</a><nav><a href="#home">Home</a><a href="#cakes">Cakes</a><a href="#cupcakes">Cupcakes</a><a href="#desserts">Desserts</a><a href="#drinks">Drinks</a><a href="#custom">Custom Cake</a><a href="#contact">Contact</a><a class="cartb" href="#cart">🛒 Cart <b id="cc">0</b></a></nav></div></header>
+<header><div class="w"><a class="logo" href="#home">SWEET <span>MILK</span> BAR</a><nav><a href="#home">Home</a><a href="#cakes">Cakes</a><a href="#cupcakes">Cupcakes</a><a href="#desserts">Desserts</a><a href="#drinks">Drinks</a><a href="#custom">Custom Cake</a><a href="#contact">Contact</a><a class="cartb" href="#cart">🛒 Cart <b id="cc">0</b></a></nav><button id="soundToggle" type="button" aria-pressed="false" onclick="toggleSound()">🔇 Sound off</button></div></header>
 <main id="app"></main><footer id="ft"></footer><a class="wa" id="wa" target="_blank" rel="noopener">💬 WhatsApp</a><div id="t"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SB_URL='https://wrdbkthetiroqqtdaqrt.supabase.co',SB_PUBLISHABLE_KEY='sb_publishable_8ifmr87uJuAoB-AzQz6aiA_atj_rfcC',ADMIN_EMAIL='yasanjeewani@gmail.com';const sbClient=window.supabase.createClient(SB_URL,SB_PUBLISHABLE_KEY);
@@ -102,7 +118,14 @@ const BG={cakes:'linear-gradient(135deg,#f6e3b4,#e9b949)',cupcakes:'linear-gradi
 const ST=['Pending','Confirmed','Preparing','Ready','Out for Delivery','Completed','Cancelled'],PL={online:'Online payment (gateway not connected yet)',cod:'Cash on delivery',shop:'Cash at shop'};
 const MD=()=>({d:'Home delivery',p:'Collect from our shop',o:S.set.otherName});
 let R='home',SUB='',SUBS=[],ADM=0,AT='orders',DONE=null,c,PR,EI=null,CO={mode:'d',zone:0,pay:'online',name:'',phone:'',addr:'',ins:'',loc:''};
-const toast=m=>{const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};let authReady=false;sbClient.auth.onAuthStateChange((_event,session)=>{ADM=session?.user?.email?.toLowerCase()===ADMIN_EMAIL;if(authReady){if(R==='admin')render();if(_event==='SIGNED_IN'&&ADM)loadCloudData()}});(async()=>{const {data,error}=await sbClient.auth.getSession();if(!error)ADM=data.session?.user?.email?.toLowerCase()===ADMIN_EMAIL;authReady=true;if(R==='admin')render();await loadCloudData()})();
+const toast=m=>{const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+let soundOn=localStorage.getItem('smbSound')==='on',audioCtx=null;
+function paintSound(){const b=$('#soundToggle');if(b){b.textContent=soundOn?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',String(soundOn))}}
+function tone(freq=660,duration=.075,delay=0,type='sine'){if(!soundOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+duration+.02)}catch(x){}}
+function playUiSound(kind='tap'){if(kind==='success'){tone(660,.09,0);tone(880,.12,.09)}else tone(520,.045,0,'triangle')}
+function toggleSound(){soundOn=!soundOn;localStorage.setItem('smbSound',soundOn?'on':'off');paintSound();if(soundOn)playUiSound('success')}
+document.addEventListener('click',ev=>{if(!soundOn)return;const el=ev.target.closest('button,.btn,nav a,.cats a');if(el&&el.id!=='soundToggle')playUiSound('tap')});
+paintSound();let authReady=false;sbClient.auth.onAuthStateChange((_event,session)=>{ADM=session?.user?.email?.toLowerCase()===ADMIN_EMAIL;if(authReady){if(R==='admin')render();if(_event==='SIGNED_IN'&&ADM)loadCloudData()}});(async()=>{const {data,error}=await sbClient.auth.getSession();if(!error)ADM=data.session?.user?.email?.toLowerCase()===ADMIN_EMAIL;authReady=true;if(R==='admin')render();await loadCloudData()})();
 const gi=(k,n)=>{const g=S.groups[k];return g&&g.i.find(x=>x[0]==n)};
 function calc(p,c){const L=[];if(p.sizes){if(c.size==='c')L.push(['Base price – custom '+(c.kg||0)+' kg',(p.rate||0)*(c.kg||0)]);else{const s=p.sizes[c.size]||p.sizes[0];L.push(['Base price – '+s[0],s[1]])}}else L.push(['Base price',p.price||0]);
 p.g.forEach(k=>(c.g[k]||[]).forEach(n=>{const x=gi(k,n);if(x&&x[1])L.push([n,x[1]])}));if(p.cake&&(c.msg||'').trim())L.push(['Message on cake',S.set.msg]);return{L,u:L.reduce((a,x)=>a+x[1],0)}}
@@ -113,6 +136,9 @@ const card=p=>`<div class="card"><div class="pimg" style="background:${BG[p.cat]
 const sect=(t,a)=>a.length?`<h2>${t}</h2><div class="grid">${a.map(card).join('')}</div>`:'';
 function hd(){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+R));$('#cc').textContent=S.cart.reduce((a,c)=>a+c.qty,0);$('#wa').href=wa();document.body.classList.toggle('adm',R=='admin')}
 function render(){hd();const f={home,products:()=>list('All Products',CATS.map(x=>x[0])),cakes:()=>list('Cakes',['cakes']),cupcakes:()=>list('Cupcakes',['cupcakes']),desserts:()=>list('Brownies & Desserts',['desserts']),drinks:()=>list('Drinks',['drinks']),custom,cart,checkout,contact,admin}[R]||home;$('#app').innerHTML=f();
+const revealItems=$('#app').querySelectorAll('.card,.cats a,.offer,.hero .tiles .pimg');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add('reveal');io.unobserve(x.target)}}),{threshold:.08});revealItems.forEach(x=>io.observe(x))}
+else revealItems.forEach(x=>x.classList.add('reveal'));
 $('#ft').innerHTML=`<div class="w"><b class="logo">SWEET <span>MILK</span> BAR</b><p>📍 ${e(S.set.addr)}<br>🕘 ${e(S.set.hours)}<br>📞 ${e(S.set.phone)}</p><a href="#admin" style="font-size:14px">Staff login</a></div>`}
 const go=()=>{R=location.hash.slice(1)||'home';SUB='';DONE=null;render();scrollTo(0,0)};addEventListener('hashchange',go);
 const home=()=>`<section class="hero"><div class="w"><div><h1>Fresh cakes, desserts &amp; milk drinks</h1><p>Order in a few easy clicks. Collect from our shop or get it delivered.</p><div class="row"><a class="btn big" href="#products">ORDER NOW</a><a class="btn o big" target="_blank" rel="noopener" href="${wa()}">💬 WhatsApp us</a></div></div><div class="tiles">${S.products.filter(p=>p.on&&p.pop).slice(0,3).map(p=>`<div class="pimg" style="background:${BG[p.cat]}">${p.img?`<img src="${p.img}" alt="">`:p.emo}</div>`).join('')}</div></div></section>
@@ -145,7 +171,7 @@ function upd(){const k=calc(PR,c);$('#bd').innerHTML=k.L.map(x=>`<div><span>${e(
 function rbox(){const r=$('#rb');if(!r)return;r.innerHTML=c.ref?`<img class="prev" src="${c.ref}" alt="Your reference photo"><div class="row"><label class="btn o sm">Replace photo<input type="file" hidden accept="image/*" onchange="upl(this)"></label><button class="btn o sm" onclick="c.ref=null;rbox()">Remove</button></div>`:`<label class="btn">📷 Upload a picture<input type="file" hidden accept="image/*" onchange="upl(this)"></label><p class="mu">Found a cake you like online? Upload it, then describe it below.</p>`}
 function shr(f,mx,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,mx/Math.max(i.width,i.height)),v=document.createElement('canvas');v.width=i.width*s;v.height=i.height*s;v.getContext('2d').drawImage(i,0,0,v.width,v.height);cb(v.toDataURL('image/jpeg',.78))};i.src=r.result};r.readAsDataURL(f)}
 const upl=el=>el.files[0]&&shr(el.files[0],700,d=>{c.ref=d;rbox()});
-function addc(){if(c.size==='c'&&!(c.kg>0))return toast('Please enter the cake weight in kg.');if(EI!=null)S.cart[EI]=c;else S.cart.push(c);save();cls();hd();toast('Added to cart ✓');if(R=='cart')render()}
+function addc(){if(c.size==='c'&&!(c.kg>0))return toast('Please enter the cake weight in kg.');if(EI!=null)S.cart[EI]=c;else S.cart.push(c);save();cls();hd();toast('Added to cart ✓');playUiSound('success');if(R=='cart')render()}
 /* cart & checkout */
 const sub=()=>S.cart.reduce((a,c)=>{const r=cl(c);return a+(r?r.t:0)},0),fee=()=>CO.mode=='d'?(S.set.del[CO.zone]?.[1]||0):0;
 const Q=(i,d)=>{S.cart[i].qty=Math.max(1,S.cart[i].qty+d);save();render()},RM=i=>{S.cart.splice(i,1);save();render()};
