@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sweet Milk Bar</title><style>
+:root{--g:#173f2c;--g2:#235a3e;--y:#e3ab2b;--bg:#fbf6e9;--card:#fff;--ink:#1d2b22;--line:#e6dcc3;--mut:#5d6b61;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1d16;--card:#17281f;--ink:#f3ecd8;--line:#2d4538;--mut:#a8b8ac}}
+:root[data-theme=dark]{--bg:#0f1d16;--card:#17281f;--ink:#f3ecd8;--line:#2d4538;--mut:#a8b8ac}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,"Segoe UI",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12;background:var(--g)}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;line-height:1.2}h1{font-size:clamp(28px,6vw,44px);margin:.4em 0}h2{font-size:28px;margin:1.3em 0 .5em}h3{font-size:20px;margin:0 0 4px}h4{margin:18px 0 8px}
+a{color:inherit}.w{max-width:1100px;margin:auto;padding:0 16px}.mu{color:var(--mut);margin:2px 0}.lead{font-size:20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--g);color:#fff}
+header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding-top:8px;padding-bottom:8px}
+.logo{font-size:26px;font-weight:700;text-decoration:none;color:#fff;letter-spacing:1px}.logo span{color:var(--y)}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap;font-weight:600}nav a:hover,nav a.on{background:var(--g2)}nav .cartb{background:var(--y);color:#1d2b22}
+.btn{display:inline-block;border:2px solid transparent;border-radius:12px;padding:13px 22px;font:700 18px system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center;background:var(--y);color:#1d2b22}
+.btn.g{background:var(--g);color:#fff}.btn.o{background:transparent;border-color:var(--g2);color:var(--ink)}.btn.sm{padding:8px 14px;font-size:16px}.btn.big{padding:16px 28px;font-size:20px}.btn.full{width:100%;margin-top:14px}
+.hero{background:var(--g);color:#fff;padding:30px 0}.hero .w{display:grid;gap:20px}@media(min-width:800px){.hero .w{grid-template-columns:1.2fr 1fr;align-items:center}}
+.hero h1{color:#fff}.hero p{font-size:20px}.hero .o{color:#fff;border-color:#fff}.row{display:flex;flex-wrap:wrap;gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiles .pimg{height:120px;border-radius:12px}
+.offer{background:var(--y);color:#1d2b22;padding:14px 18px;border-radius:12px;margin-top:18px;font-weight:700;font-size:20px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.cats a{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 8px;text-align:center;text-decoration:none;font:700 20px Georgia,serif}.cats a span{display:block;font-size:46px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}.pad{padding:16px;margin:14px 0}.pb{padding:14px}
+.pimg{height:160px;display:flex;align-items:center;justify-content:center;font-size:68px;overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover}
+.pr{font-weight:700;font-size:20px;margin:6px 0 10px;color:var(--g2)}@media(prefers-color-scheme:dark){.pr{color:var(--y)}}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:9px 13px;cursor:pointer;background:var(--card);font:16px system-ui,sans-serif;color:var(--ink)}
+.chip:has(input:checked),.chip.on{border-color:var(--y);background:#e3ab2b33}.chip input{width:20px;height:20px;accent-color:var(--g2)}
+input,select,textarea{width:100%;font:18px system-ui,sans-serif;padding:11px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}input[type=radio],input[type=checkbox]{width:20px;padding:0}
+label{display:block;font-weight:600;margin:10px 0 0}label.chip,label.btn{display:inline-flex;margin:0}.ar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ar>*{flex:1 1 140px}.ar>.btn{flex:0 0 auto}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;overflow:auto;padding:12px}.md{background:var(--bg);max-width:660px;margin:0 auto;border-radius:16px;padding:18px}.mh{display:flex;justify-content:space-between;align-items:center;gap:8px}.mh h2{margin:0}
+.bd{background:var(--card);border:2px dashed var(--y);border-radius:12px;padding:12px;margin-top:18px}.bd div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.bd .tot{border-top:2px solid var(--line);margin-top:6px;padding-top:8px;font-size:22px}
+.qty{display:flex;align-items:center;gap:14px}.qty button{width:48px;height:48px;border-radius:12px;border:2px solid var(--g2);background:var(--card);color:var(--ink);font-size:26px;cursor:pointer}.qty b{font-size:22px;min-width:30px;text-align:center}
+.prev{max-width:200px;max-height:200px;border-radius:12px;display:block;margin:8px 0}.ci{display:flex;gap:14px;flex-wrap:wrap}.ci .pimg{width:90px;height:90px;font-size:40px;border-radius:12px}.ci .grow{flex:1 1 220px}.ci .r{text-align:right;flex:0 0 auto}
+.steps li{margin:6px 0;font-size:20px}.warn{background:#e3ab2b33;border-left:6px solid var(--y);padding:10px 14px;border-radius:8px}.oi{border-top:1px solid var(--line);padding:8px 0}
+footer{background:var(--g);color:#fff;margin-top:40px;padding:24px 0}footer a{color:var(--y)}
+.wa{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#1f8f4e;color:#fff;padding:14px 18px;border-radius:30px;font-weight:700;text-decoration:none;z-index:9;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#t{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:#1d2b22;color:#fff;padding:12px 20px;border-radius:10px;z-index:99;display:none;max-width:90%}
+.adm header,.adm footer,.adm .wa{display:none}.adm .bar{background:var(--g);color:#fff;padding:12px 0}.login{max-width:420px;padding-top:30px}.login>*{margin-bottom:12px;display:block}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#home">SWEET <span>MILK</span> BAR</a><nav><a href="#home">Home</a><a href="#cakes">Cakes</a><a href="#cupcakes">Cupcakes</a><a href="#desserts">Desserts</a><a href="#drinks">Drinks</a><a href="#custom">Custom Cake</a><a href="#contact">Contact</a><a class="cartb" href="#cart">🛒 Cart <b id="cc">0</b></a></nav></div></header>
+<main id="app"></main><footer id="ft"></footer><a class="wa" id="wa" target="_blank" rel="noopener">💬 WhatsApp</a><div id="t"></div>
+<script>
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>'Rs. '+Math.round(n).toLocaleString('en-US'),K='smb2';
+const sz=b=>[1,2,3,4,5].map(k=>[k+' kg',Math.round(b*k*(1-.03*(k-1))/100)*100]);
+const P=(id,cat,sub,emo,name,desc,o)=>({id,cat,sub,emo,name,desc,on:1,pop:0,g:[],...o});
+const CG=['flavour','design','layers','icing','icol','extras'],DS=[['Regular',450],['Large',600]],DG=['milk','sugar','dtop','dext'];
+const seed=()=>({groups:{
+flavour:{l:'Cake flavour',i:[['Butter',0],['Chocolate',300],['Vanilla',0],['Red velvet',600]]},
+design:{l:'Cake design',i:[['Simple',0],['Birthday design',500],['Custom design',1000]]},
+layers:{l:'Number of layers',i:[['1 layer',0],['2 layers',800],['3 layers',1600]]},
+icing:{l:'Icing',i:[['No icing',0],['Butter icing',400],['Whipped cream icing',600],['Fondant icing',1500]]},
+icol:{l:'Icing colour',i:[['White',0],['Pink',0],['Blue',0],['Yellow',0],['Green',0],['Chocolate',0]]},
+extras:{l:'Cake extras',m:1,i:[['Extra cream',300],['Chocolate decorations',450],['Sprinkles',200],['Fresh fruit',600],['Gold edible glitter',500]]},
+milk:{l:'Milk type',i:[['Fresh milk',0],['Low-fat milk',0],['Almond milk',150],['Soy milk',120]]},
+sugar:{l:'Sugar level',i:[['No sugar',0],['Less sugar',0],['Normal',0],['Extra sweet',0]]},
+dtop:{l:'Drink toppings',m:1,i:[['Chocolate sauce',60],['Sprinkles',50],['Crushed nuts',100],['Biscuit crumbs',120]]},
+dext:{l:'Drink extras',m:1,i:[['Extra ice cream',180],['Extra chocolate',100],['Whipped cream',90]]},
+cfl:{l:'Cupcake flavour',i:[['Vanilla',0],['Chocolate',0],['Strawberry',0]]},
+bfl:{l:'Brownie flavour',i:[['Classic chocolate',0],['Walnut',60],['Caramel swirl',60]]},
+itop:{l:'Extra toppings',m:1,i:[['Chocolate sauce',60],['Crushed nuts',80],['Ice cream scoop',200]]},
+gift:{l:'Packaging',i:[['Normal box',0],['Gift box with ribbon',250]]}},
+products:[
+P('c1','cakes','Butter cakes','🧈','Butter Cake','Soft, rich classic butter cake.',{sizes:sz(3000),g:['flavour','icing','extras'],pop:1,cake:1}),
+P('c2','cakes','Chocolate cakes','🍫','Chocolate Cake','Deep chocolate sponge, smooth chocolate cream.',{sizes:sz(3600),g:['layers','icing','extras'],pop:1,cake:1}),
+P('c3','cakes','Birthday cakes','🎂','Birthday Cake','Our ready-to-celebrate birthday cake.',{sizes:sz(4200),rate:4000,g:CG,cake:1,pop:1}),
+P('custom','cakes','Custom cakes','🎨','Custom Birthday Cake','Your own design! Upload a picture and tell us what you like.',{sizes:sz(5000),rate:5000,g:CG,cake:1,ref:1}),
+P('c5','cakes','Layer cakes','🍓','Strawberry Layer Cake','Light vanilla layers with fresh strawberry cream.',{sizes:sz(4800),g:['layers','icing','extras'],cake:1}),
+P('c6','cakes','Special cakes','💐','Special Occasion Cake','For weddings, anniversaries and big days.',{sizes:sz(5500),rate:5200,g:CG,cake:1,ref:1}),
+P('u1','cupcakes','','🧁','Classic Cupcakes','Fluffy cupcakes with soft butter icing. Price each.',{price:180,g:['cfl','itop','gift'],pop:1}),
+P('u2','cupcakes','','🧁','Chocolate Fudge Cupcakes','Rich chocolate cupcakes with fudge top. Price each.',{price:220,g:['itop','gift']}),
+P('d1','desserts','Brownies','🍫','Fudge Brownies','Gooey chocolate brownies. Price each.',{price:220,g:['bfl','itop','gift'],pop:1}),
+P('d2','desserts','Puddings','🍮','Caramel Pudding','Silky pudding with golden caramel.',{price:350,g:['gift'],pop:1}),
+P('d3','desserts','Other desserts','🍨','Chocolate Mousse Cup','Light and creamy chocolate mousse.',{price:400,g:['itop','gift']}),
+P('d4','desserts','Seasonal specials','🎄','Festive Fruit Cake','Seasonal special, packed with fruit and spice.',{price:2800,g:['gift']}),
+P('k1','drinks','Milkshakes','🥤','Chocolate Milkshake','Thick, cold and chocolatey.',{sizes:DS,g:DG,pop:1}),
+P('k2','drinks','Milkshakes','🍓','Strawberry Milkshake','Made with real strawberry flavour.',{sizes:DS,g:DG}),
+P('k3','drinks','Chocolate drinks','☕','Hot Chocolate','Warm, creamy and comforting.',{sizes:[['Regular',400],['Large',550]],g:['milk','sugar','dtop','dext']}),
+P('k4','drinks','Iced coffee','🧊','Iced Coffee','Chilled coffee with milk.',{sizes:[['Regular',420],['Large',580]],g:DG,pop:1}),
+P('k5','drinks','Hot coffee','☕','Cappuccino','Fresh hot coffee with milk foam.',{sizes:[['Regular',380],['Large',500]],g:['milk','sugar','dext']}),
+P('k6','drinks','Tea','🍵','Milk Tea','Traditional hot milk tea.',{sizes:[['Regular',180],['Large',260]],g:['milk','sugar']}),
+P('k7','drinks','Iced tea','🍋','Iced Lemon Tea','Cool and refreshing.',{sizes:[['Regular',300],['Large',420]],g:['sugar']}),
+P('k8','drinks','Fresh juices','🍊','Fresh Orange Juice','Freshly squeezed.',{sizes:[['Regular',350],['Large',480]],g:['sugar']}),
+P('k9','drinks','Smoothies','🥭','Mango Smoothie','Ripe mango blended smooth.',{sizes:[['Regular',450],['Large',600]],g:['milk','sugar','dext'],pop:1}),
+P('k10','drinks','Falooda','🌹','Rose Falooda','Rose milk, jelly, ice cream and basil seeds.',{price:650,g:['dext'],pop:1}),
+P('k11','drinks','Soft drinks','🥫','Soft Drink','Chilled soft drink, choice at the counter.',{price:200}),
+P('k12','drinks','Special milk drinks','🥛','Badam Milk','Chilled almond-flavoured milk.',{sizes:[['Regular',380],['Large',520]],g:['sugar','dtop']})],
+set:{del:[['Zone 1 – near the shop',300],['Zone 2 – within 10 km',500],['Zone 3 – further away',800]],cod:1,shopcash:1,other:1,otherName:'Curbside pickup (call us when you arrive)',pickup:'Show your order number at the counter. Cakes are ready on the date you choose with us.',addr:'123 Example Road, Your Town, Sri Lanka',hours:'Open daily 8:00 am – 9:00 pm (example)',wa:'94770000000',phone:'+94 77 000 0000',msg:250,offer:'🎉 Example offer: ask about our birthday cake packages today!'},orders:[],cart:[]});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(x){}if(!S||!S.products)S=seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){toast('Storage is full – the last photo may not be kept after refresh.')}};
+const pf=id=>S.products.find(p=>p.id==id),wa=()=>'https://wa.me/'+S.set.wa;
+const CATS=[['cakes','Cakes','🎂'],['cupcakes','Cupcakes','🧁'],['desserts','Brownies & Desserts','🍫'],['drinks','Drinks','🥤']];
+const BG={cakes:'linear-gradient(135deg,#f6e3b4,#e9b949)',cupcakes:'linear-gradient(135deg,#fbd9e2,#f3b3c6)',desserts:'linear-gradient(135deg,#e9d2bd,#b98a64)',drinks:'linear-gradient(135deg,#d6ecdf,#8fc7a5)'};
+const ST=['Pending','Confirmed','Preparing','Ready','Out for Delivery','Completed','Cancelled'],PL={online:'Online payment (gateway not connected yet)',cod:'Cash on delivery',shop:'Cash at shop'};
+const MD=()=>({d:'Home delivery',p:'Collect from our shop',o:S.set.otherName});
+let R='home',SUB='',SUBS=[],ADM=0,AT='orders',DONE=null,c,PR,EI=null,CO={mode:'d',zone:0,pay:'online',name:'',phone:'',addr:'',ins:'',loc:''};
+const toast=m=>{const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+const gi=(k,n)=>{const g=S.groups[k];return g&&g.i.find(x=>x[0]==n)};
+function calc(p,c){const L=[];if(p.sizes){if(c.size==='c')L.push(['Base price – custom '+(c.kg||0)+' kg',(p.rate||0)*(c.kg||0)]);else{const s=p.sizes[c.size]||p.sizes[0];L.push(['Base price – '+s[0],s[1]])}}else L.push(['Base price',p.price||0]);
+p.g.forEach(k=>(c.g[k]||[]).forEach(n=>{const x=gi(k,n);if(x&&x[1])L.push([n,x[1]])}));if(p.cake&&(c.msg||'').trim())L.push(['Message on cake',S.set.msg]);return{L,u:L.reduce((a,x)=>a+x[1],0)}}
+const cl=c=>{const p=pf(c.pid);if(!p||!p.on)return null;const k=calc(p,c);return{p,k,t:k.u*c.qty}};
+const summ=(p,c)=>[p.sizes?(c.size==='c'?'Custom '+c.kg+' kg':(p.sizes[c.size]||p.sizes[0])[0]):'',...p.g.flatMap(k=>c.g[k]||[]),c.msg?'Message: “'+c.msg+'”':'',c.ref?'📷 reference photo attached':''].filter(Boolean).join(' · ');
+const from=p=>p.sizes?'From '+fmt(Math.min(...p.sizes.map(s=>s[1]))):fmt(p.price);
+const card=p=>`<div class="card"><div class="pimg" style="background:${BG[p.cat]}">${p.img?`<img src="${p.img}" alt="${e(p.name)}">`:p.emo}</div><div class="pb"><h3>${e(p.name)}</h3><p class="mu">${e(p.desc)}</p><p class="mu"><small>Options: ${[p.sizes?'Size':'',...p.g.map(k=>S.groups[k]?.l),p.cake?'Message':''].filter(Boolean).join(', ')||'none'}</small></p><p class="pr">${from(p)}</p><button class="btn full" style="margin:0" onclick="openP('${p.id}')">Add to cart</button></div></div>`;
+const sect=(t,a)=>a.length?`<h2>${t}</h2><div class="grid">${a.map(card).join('')}</div>`:'';
+function hd(){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+R));$('#cc').textContent=S.cart.reduce((a,c)=>a+c.qty,0);$('#wa').href=wa();document.body.classList.toggle('adm',R=='admin')}
+function render(){hd();const f={home,products:()=>list('All Products',CATS.map(x=>x[0])),cakes:()=>list('Cakes',['cakes']),cupcakes:()=>list('Cupcakes',['cupcakes']),desserts:()=>list('Brownies & Desserts',['desserts']),drinks:()=>list('Drinks',['drinks']),custom,cart,checkout,contact,admin}[R]||home;$('#app').innerHTML=f();
+$('#ft').innerHTML=`<div class="w"><b class="logo">SWEET <span>MILK</span> BAR</b><p>📍 ${e(S.set.addr)}<br>🕘 ${e(S.set.hours)}<br>📞 ${e(S.set.phone)}</p><a href="#admin" style="font-size:14px">Staff login</a></div>`}
+const go=()=>{R=location.hash.slice(1)||'home';SUB='';DONE=null;render();scrollTo(0,0)};addEventListener('hashchange',go);
+const home=()=>`<section class="hero"><div class="w"><div><h1>Fresh cakes, desserts &amp; milk drinks</h1><p>Order in a few easy clicks. Collect from our shop or get it delivered.</p><div class="row"><a class="btn big" href="#products">ORDER NOW</a><a class="btn o big" target="_blank" rel="noopener" href="${wa()}">💬 WhatsApp us</a></div></div><div class="tiles">${S.products.filter(p=>p.on&&p.pop).slice(0,3).map(p=>`<div class="pimg" style="background:${BG[p.cat]}">${p.img?`<img src="${p.img}" alt="">`:p.emo}</div>`).join('')}</div></div></section>
+<div class="w"><div class="offer">${e(S.set.offer)}</div><h2>What would you like?</h2><div class="cats">${CATS.map(x=>`<a href="#${x[0]}"><span>${x[2]}</span>${x[1]}</a>`).join('')}<a href="#custom"><span>🎨</span>Custom Birthday Cake</a></div>
+${sect('Best-selling cakes',S.products.filter(p=>p.on&&p.pop&&p.cat=='cakes'))}${sect('Best-selling drinks',S.products.filter(p=>p.on&&p.pop&&p.cat=='drinks'))}${sect('Popular cupcakes &amp; desserts',S.products.filter(p=>p.on&&p.pop&&(p.cat=='cupcakes'||p.cat=='desserts')))}
+<h2>Visit us</h2><div class="card pad"><p>📍 ${e(S.set.addr)}</p><p>🕘 ${e(S.set.hours)}</p><a class="btn" href="#contact">Contact us</a></div></div>`;
+const setSub=i=>{SUB=i<0?'':SUBS[i];render()};
+function list(t,cs){let h=`<div class="w"><h1>${t}</h1>`;const ps=S.products.filter(p=>p.on&&cs.includes(p.cat));
+if(cs.length==1){SUBS=[...new Set(ps.map(p=>p.sub).filter(Boolean))];if(SUBS.length>1)h+=`<div class="chs"><button class="chip ${SUB?'':'on'}" onclick="setSub(-1)">All</button>${SUBS.map((s,i)=>`<button class="chip ${SUB==s?'on':''}" onclick="setSub(${i})">${e(s)}</button>`).join('')}</div><br>`;h+=`<div class="grid">${ps.filter(p=>!SUB||p.sub==SUB).map(card).join('')}</div>`}
+else CATS.forEach(x=>{const a=ps.filter(p=>p.cat==x[0]);if(a.length)h+=`<h2>${x[2]} ${x[1]}</h2><div class="grid">${a.map(card).join('')}</div>`});return h+'</div>'}
+const custom=()=>`<div class="w"><h1>Custom Birthday Cakes</h1><p class="lead">Tell us your dream cake and we will bake it.</p><ol class="steps"><li>Choose size, flavour and design</li><li>Upload a picture you like (optional)</li><li>Add your message and order</li></ol><button class="btn big" onclick="openP('custom')">🎂 Design my cake</button></div>`;
+const contact=()=>`<div class="w"><h1>Contact Us</h1><div class="card pad"><p>📍 ${e(S.set.addr)}</p><p>🕘 ${e(S.set.hours)}</p><p>📞 ${e(S.set.phone)}</p><p class="mu">${e(S.set.pickup)}</p><div class="row"><a class="btn big" target="_blank" rel="noopener" href="${wa()}">💬 WhatsApp</a><a class="btn o big" href="tel:${e(S.set.phone)}">📞 Call us</a></div></div></div>`;
+/* product popup */
+const chip=(t,n,v,ch,h,oc='rd()')=>`<label class="chip"><input type="${t}" name="${n}" value="${e(v)}" ${ch?'checked':''} onchange="${oc}">${h}</label>`;
+function openP(id,i){PR=pf(id);EI=i??null;c=i!=null?JSON.parse(JSON.stringify(S.cart[i])):{pid:id,size:0,kg:6,g:{},msg:'',note:'',ref:null,qty:1};
+if(i==null)PR.g.forEach(k=>{const g=S.groups[k];if(g&&!g.m&&g.i[0])c.g[k]=[g.i[0][0]]});
+const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=mod();document.body.appendChild(o);document.body.style.overflow='hidden';rbox();upd()}
+const cls=()=>{$('#ov')?.remove();document.body.style.overflow=''};
+const mod=()=>`<div class="md"><div class="mh"><h2>${e(PR.name)}</h2><button class="btn o sm" onclick="cls()">✕ Close</button></div><p class="mu">${e(PR.desc)}</p>
+${PR.sizes?`<h4>Choose size</h4><div class="chs">${PR.sizes.map((s,i)=>chip('radio','sz',i,c.size===i,`${e(s[0])} <b>${fmt(s[1])}</b>`)).join('')}${PR.rate?chip('radio','sz','c',c.size==='c',`Custom <input type="number" id="kg" min="1" max="30" step=".5" value="${c.kg}" style="width:80px;padding:4px" onfocus="this.closest('label').querySelector('input').checked=true;rd()" oninput="rd()"> kg <b>${fmt(PR.rate)}/kg</b>`):''}</div>`:''}
+${PR.g.map(k=>{const g=S.groups[k];return g?`<h4>${e(g.l)}${g.m?' <small>(choose any)</small>':''}</h4><div class="chs">${g.i.map(x=>chip(g.m?'checkbox':'radio','g_'+k,x[0],(c.g[k]||[]).includes(x[0]),e(x[0])+(x[1]?` <b>+${fmt(x[1])}</b>`:''))).join('')}</div>`:''}).join('')}
+${PR.cake?`<h4>Message on the cake <small>(+${fmt(S.set.msg)})</small></h4><input id="msg" maxlength="40" placeholder="e.g. Happy Birthday Amma" value="${e(c.msg)}" oninput="rd()">`:''}
+${PR.ref?`<h4>Reference photo (optional)</h4><div id="rb"></div>`:''}
+${PR.cake?`<h4>Extra instructions</h4><textarea id="nt" rows="3" placeholder="Tell us how you want the cake to look" oninput="rd()">${e(c.note)}</textarea>`:''}
+<h4>How many?</h4><div class="qty"><button onclick="qd(-1)">−</button><b id="qv">1</b><button onclick="qd(1)">+</button></div><div class="bd" id="bd"></div><button class="btn big full" id="ab" onclick="addc()"></button></div>`;
+function rd(){const m=$('#ov'),z=m.querySelector('input[name=sz]:checked');if(z)c.size=z.value=='c'?'c':+z.value;const kg=m.querySelector('#kg');if(kg)c.kg=Math.max(0,+kg.value||0);
+PR.g.forEach(k=>c.g[k]=[...m.querySelectorAll(`input[name="g_${k}"]:checked`)].map(x=>x.value));const a=m.querySelector('#msg');if(a)c.msg=a.value;const n=m.querySelector('#nt');if(n)c.note=n.value;upd()}
+const qd=d=>{c.qty=Math.max(1,c.qty+d);upd()};
+function upd(){const k=calc(PR,c);$('#bd').innerHTML=k.L.map(x=>`<div><span>${e(x[0])}</span><b>${fmt(x[1])}</b></div>`).join('')+`<div><span>Price for one</span><b>${fmt(k.u)}</b></div>${c.qty>1?`<div><span>Quantity</span><b>× ${c.qty}</b></div>`:''}<div class="tot"><span>Total</span><b>${fmt(k.u*c.qty)}</b></div>`;$('#qv').textContent=c.qty;$('#ab').textContent=(EI!=null?'Update cart':'Add to cart')+' – '+fmt(k.u*c.qty)}
+function rbox(){const r=$('#rb');if(!r)return;r.innerHTML=c.ref?`<img class="prev" src="${c.ref}" alt="Your reference photo"><div class="row"><label class="btn o sm">Replace photo<input type="file" hidden accept="image/*" onchange="upl(this)"></label><button class="btn o sm" onclick="c.ref=null;rbox()">Remove</button></div>`:`<label class="btn">📷 Upload a picture<input type="file" hidden accept="image/*" onchange="upl(this)"></label><p class="mu">Found a cake you like online? Upload it, then describe it below.</p>`}
+function shr(f,mx,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,mx/Math.max(i.width,i.height)),v=document.createElement('canvas');v.width=i.width*s;v.height=i.height*s;v.getContext('2d').drawImage(i,0,0,v.width,v.height);cb(v.toDataURL('image/jpeg',.78))};i.src=r.result};r.readAsDataURL(f)}
+const upl=el=>el.files[0]&&shr(el.files[0],700,d=>{c.ref=d;rbox()});
+function addc(){if(c.size==='c'&&!(c.kg>0))return toast('Please enter the cake weight in kg.');if(EI!=null)S.cart[EI]=c;else S.cart.push(c);save();cls();hd();toast('Added to cart ✓');if(R=='cart')render()}
+/* cart & checkout */
+const sub=()=>S.cart.reduce((a,c)=>{const r=cl(c);return a+(r?r.t:0)},0),fee=()=>CO.mode=='d'?(S.set.del[CO.zone]?.[1]||0):0;
+const Q=(i,d)=>{S.cart[i].qty=Math.max(1,S.cart[i].qty+d);save();render()},RM=i=>{S.cart.splice(i,1);save();render()};
+function cart(){const ls=S.cart.map((c,i)=>({c,i,r:cl(c)})).filter(x=>x.r);if(!ls.length)return`<div class="w"><h1>Your cart</h1><p class="lead">Your cart is empty.</p><a class="btn big" href="#products">Browse products</a></div>`;
+return`<div class="w"><h1>Your cart</h1>${ls.map(({c,i,r})=>`<div class="card pad ci"><div class="pimg" style="background:${BG[r.p.cat]}">${r.p.img?`<img src="${r.p.img}" alt="">`:r.p.emo}</div><div class="grow"><h3>${e(r.p.name)}</h3><p class="mu">${e(summ(r.p,c))}</p><div class="mu"><small>${r.k.L.map(x=>e(x[0])+' '+fmt(x[1])).join('<br>')}</small></div>${c.note?`<p class="mu">Note: ${e(c.note)}</p>`:''}</div><div class="r"><div class="qty"><button onclick="Q(${i},-1)">−</button><b>${c.qty}</b><button onclick="Q(${i},1)">+</button></div><p><b>${fmt(r.t)}</b></p><button class="btn o sm" onclick="openP('${c.pid}',${i})">Edit</button> <button class="btn o sm" onclick="RM(${i})">Remove</button></div></div>`).join('')}
+<h2>Total: ${fmt(sub())}</h2><p class="mu">Delivery charge is added at checkout.</p><div class="row"><a class="btn o big" href="#products">Keep shopping</a><a class="btn big" href="#checkout">Checkout</a></div></div>`}
+const payOpts=()=>{const a=['online'];if(CO.mode=='d'&&S.set.cod)a.push('cod');if(CO.mode!='d'&&S.set.shopcash)a.push('shop');return a},fixPay=()=>{if(!payOpts().includes(CO.pay))CO.pay='online'};
+const F=k=>`oninput="CO.${k}=this.value"`;
+function checkout(){if(DONE){const o=DONE;return`<div class="w"><h1>✅ Thank you, ${e(o.name)}!</h1><p class="lead">Order <b>${o.id}</b> received (preview – saved in this browser only).</p><div class="card pad"><p>Order status: <b>${o.status}</b><br>Payment status: <b>${o.ps}</b> – ${PL[o.pay]}<br>${e(MD()[o.mode])}<br>Total: <b>${fmt(o.total)}</b></p>${o.pay=='online'?'<p class="warn">No money was taken. Online payment is not connected yet.</p>':''}</div><a class="btn big" href="#home">Back to home</a></div>`}
+const ls=S.cart.map(c=>({c,r:cl(c)})).filter(x=>x.r);if(!ls.length)return`<div class="w"><h1>Checkout</h1><p class="lead">Your cart is empty.</p><a class="btn big" href="#products">Browse products</a></div>`;fixPay();
+const m=MD(),tot=sub()+fee();
+return`<div class="w"><h1>Checkout</h1><div class="card pad">${ls.map(({c,r})=>`<div class="ar"><span>${c.qty} × ${e(r.p.name)}</span><b style="text-align:right">${fmt(r.t)}</b></div>`).join('')}<div class="ar"><span>Delivery charge</span><b style="text-align:right">${fmt(fee())}</b></div><h3 style="text-align:right">Total: ${fmt(tot)}</h3></div>
+<h2>1. How would you like your order?</h2><div class="chs">${chip('radio','mode','d',CO.mode=='d','🚚 '+m.d,"CO.mode='d';render()")}${chip('radio','mode','p',CO.mode=='p','🏪 '+m.p,"CO.mode='p';render()")}${S.set.other?chip('radio','mode','o',CO.mode=='o','📍 '+e(m.o),"CO.mode='o';render()"):''}</div>
+<h2>2. Your details</h2><label>Your name<input value="${e(CO.name)}" ${F('name')}></label><label>Phone number<input type="tel" value="${e(CO.phone)}" ${F('phone')}></label>
+${CO.mode=='d'?`<label>Full delivery address<textarea rows="3" ${F('addr')}>${e(CO.addr)}</textarea></label><label>Delivery area<select onchange="CO.zone=+this.value;render()">${S.set.del.map((z,i)=>`<option value="${i}" ${CO.zone==i?'selected':''}>${e(z[0])} – ${fmt(z[1])}</option>`).join('')}</select></label><p><button class="btn o sm" onclick="pin()">📍 ${CO.loc?'Location pin saved ✓':'Share my location pin'}</button></p><label>Delivery instructions (optional)<input value="${e(CO.ins)}" ${F('ins')}></label>`:`<div class="warn" style="margin-top:12px"><b>${e(CO.mode=='p'?m.p:m.o)}</b><br>📍 ${e(S.set.addr)}<br>${e(S.set.pickup)}</div>`}
+<h2>3. Payment</h2><div class="chs">${payOpts().map(k=>chip('radio','pay',k,CO.pay==k,PL[k],`CO.pay='${k}';render()`)).join('')}</div>${CO.pay=='online'?'<p class="warn">Preview only: no real online payment happens yet. Your order will show as “Unpaid – online gateway not connected”.</p>':''}
+<button class="btn big full" onclick="place()">Place my order – ${fmt(tot)}</button></div>`}
+const pin=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{CO.loc=p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5);render()},()=>toast('Could not get your location. Please write your address clearly.')):toast('Location not available.');
+function place(){const ls=S.cart.map(c=>({c,r:cl(c)})).filter(x=>x.r);if(!ls.length)return;if(!CO.name.trim()||!CO.phone.trim())return toast('Please enter your name and phone number.');if(CO.mode=='d'&&!CO.addr.trim())return toast('Please enter your delivery address.');
+const s=sub(),f=fee(),o={id:'SMB-'+(1001+S.orders.length),date:new Date().toLocaleString(),name:CO.name,phone:CO.phone,mode:CO.mode,zone:CO.mode=='d'?S.set.del[CO.zone][0]:'',addr:CO.mode=='d'?CO.addr:'',ins:CO.ins,loc:CO.loc,pay:CO.pay,ps:'Unpaid',status:'Pending',items:ls.map(({c,r})=>({name:r.p.name,qty:c.qty,t:r.t,sum:summ(r.p,c),lines:r.k.L,note:c.note,ref:c.ref})),sub:s,fee:f,total:s+f};
+S.orders.unshift(o);S.cart=[];save();DONE=o;render();scrollTo(0,0)}
+/* admin */
+const lg=()=>{if($('#pw').value=='admin123'){ADM=1;render()}else toast('Wrong password')};
+function admin(){if(!ADM)return`<div class="w login"><h1>Staff login</h1><p class="mu">Demo password: <b>admin123</b>. The real website will use a secure account.</p><input type="password" id="pw" placeholder="Password" onkeydown="event.key=='Enter'&&lg()"><button class="btn big" onclick="lg()">Log in</button><a href="#home">← Back to shop</a></div>`;
+const T=[['orders','Orders ('+S.orders.length+')'],['products','Products & photos'],['groups','Prices & options'],['set','Settings']];
+return`<div class="bar"><div class="w ar"><b>Sweet Milk Bar – Admin</b><a class="btn sm" href="#home">View shop</a><button class="btn o sm" style="color:#fff;border-color:#fff" onclick="ADM=0;render()">Log out</button></div></div><div class="w"><p class="mu">Changes save automatically and appear on the shop straight away (open “View shop”).</p><div class="chs">${T.map(t=>`<button class="btn sm ${AT==t[0]?'g':'o'}" onclick="AT='${t[0]}';render()">${t[1]}</button>`).join('')}</div>${{orders:AO,products:AP,groups:AG,set:AS}[AT]()}</div>`}
+const OS=(id,k,v)=>{S.orders.find(o=>o.id==id)[k]=v;save()};
+const AO=()=>S.orders.length?S.orders.map(o=>`<div class="card pad"><b>#${o.id}</b> <span class="mu">${e(o.date)}</span><p><b>${e(o.name)}</b> · ${e(o.phone)}<br>${e(MD()[o.mode])}${o.zone?' – '+e(o.zone):''}${o.addr?'<br>📍 '+e(o.addr):''}${o.loc?' (pin '+e(o.loc)+')':''}${o.ins?'<br>Instructions: '+e(o.ins):''}</p>
+${o.items.map(it=>`<div class="oi"><b>${it.qty} × ${e(it.name)}</b> – ${fmt(it.t)}<br><span class="mu">${e(it.sum)}</span>${it.note?`<br>Customer notes: ${e(it.note)}`:''}${it.ref?`<br><b>Reference photo:</b><img class="prev" src="${it.ref}" alt="Reference photo">`:''}</div>`).join('')}
+<p>Items ${fmt(o.sub)} + delivery ${fmt(o.fee)} = <b>${fmt(o.total)}</b></p><div class="ar"><label>Payment: ${PL[o.pay]}<select onchange="OS('${o.id}','ps',this.value)">${['Unpaid','Paid','Refunded'].map(s=>`<option ${o.ps==s?'selected':''}>${s}</option>`).join('')}</select></label><label>Order status<select onchange="OS('${o.id}','status',this.value)">${ST.map(s=>`<option ${o.status==s?'selected':''}>${s}</option>`).join('')}</select></label></div></div>`).join(''):'<p class="lead">No orders yet. Place a test order on the shop and it will appear here.</p>';
+const U=(id,k,v)=>{pf(id)[k]=v;save()},SZ=(id,i,j,v)=>{pf(id).sizes[i][j]=v;save()},SD=(id,i)=>{const p=pf(id);if(p.sizes.length>1){p.sizes.splice(i,1);save();render()}},SA=id=>{pf(id).sizes.push(['New size',1000]);save();render()};
+const TG=(id,k,v)=>{const p=pf(id);p.g=p.g.filter(x=>x!=k);if(v)p.g.push(k);save()},pimg=(id,el)=>el.files[0]&&shr(el.files[0],600,d=>{U(id,'img',d);render()});
+const AD=()=>{S.products.unshift({id:'p'+Date.now(),cat:'cakes',sub:'',emo:'🍰',name:'New product',desc:'Describe it here',price:1000,on:1,pop:0,g:[]});save();render()};
+const DEL=(id,b)=>{if(b.dataset.s){S.products=S.products.filter(p=>p.id!=id);save();render()}else{b.dataset.s=1;b.textContent='Click again to confirm delete'}};
+const tg=(id,k,t)=>`<label class="chip"><input type="checkbox" ${pf(id)[k]?'checked':''} onchange="U('${id}','${k}',this.checked)">${t}</label>`;
+const AP=()=>`<p><button class="btn big" onclick="AD()">+ Add new product</button></p>`+S.products.map(p=>`<div class="card pad"><div class="ar"><div class="pimg" style="flex:0 0 120px;height:90px;font-size:40px;background:${BG[p.cat]}">${p.img?`<img src="${p.img}" alt="">`:p.emo}</div><label class="btn o sm">📷 Upload / replace photo<input type="file" hidden accept="image/*" onchange="pimg('${p.id}',this)"></label>${p.img?`<button class="btn o sm" onclick="U('${p.id}','img',null);render()">Remove photo</button>`:''}</div>
+<label>Name<input value="${e(p.name)}" oninput="U('${p.id}','name',this.value)"></label><label>Description<input value="${e(p.desc)}" oninput="U('${p.id}','desc',this.value)"></label>
+<div class="ar"><label>Category<select onchange="U('${p.id}','cat',this.value);render()">${CATS.map(x=>`<option value="${x[0]}" ${p.cat==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label><label>Sub-category<input value="${e(p.sub||'')}" oninput="U('${p.id}','sub',this.value)"></label></div>
+${p.sizes?`<h4>Sizes &amp; prices (Rs.)</h4>${p.sizes.map((s,i)=>`<div class="ar"><input value="${e(s[0])}" oninput="SZ('${p.id}',${i},0,this.value)"><input type="number" value="${s[1]}" oninput="SZ('${p.id}',${i},1,+this.value)"><button class="btn o sm" onclick="SD('${p.id}',${i})">✕</button></div>`).join('')}<p><button class="btn o sm" onclick="SA('${p.id}')">+ Add size</button></p>${p.rate!=null?`<label>Custom size price per kg (Rs.)<input type="number" value="${p.rate}" oninput="U('${p.id}','rate',+this.value)"></label>`:''}`:`<label>Price (Rs.)<input type="number" value="${p.price||0}" oninput="U('${p.id}','price',+this.value)"></label>`}
+<h4>Options offered</h4><div class="chs">${Object.keys(S.groups).map(k=>`<label class="chip"><input type="checkbox" ${p.g.includes(k)?'checked':''} onchange="TG('${p.id}','${k}',this.checked)">${e(S.groups[k].l)}</label>`).join('')}</div>
+<h4>Settings</h4><div class="chs">${tg(p.id,'on','Visible to customers')}${tg(p.id,'pop','Show on home page')}${tg(p.id,'cake','Cake message &amp; notes')}${tg(p.id,'ref','Reference photo upload')}</div><p><button class="btn o sm" onclick="DEL('${p.id}',this)">🗑 Delete product</button></p></div>`).join('');
+const GI=(k,i,j,v)=>{S.groups[k].i[i][j]=v;save()},GD=(k,i)=>{S.groups[k].i.splice(i,1);save();render()},GA=k=>{S.groups[k].i.push(['New choice',0]);save();render()};
+const AG=()=>'<p class="mu">Each choice has an extra price (Rs.). 0 means no extra charge. Sizes and base prices are in “Products &amp; photos”.</p>'+Object.keys(S.groups).map(k=>`<div class="card pad"><label>Group name<input value="${e(S.groups[k].l)}" oninput="S.groups['${k}'].l=this.value;save()"></label>${S.groups[k].i.map((x,i)=>`<div class="ar"><input value="${e(x[0])}" oninput="GI('${k}',${i},0,this.value)"><input type="number" value="${x[1]}" oninput="GI('${k}',${i},1,+this.value)"><button class="btn o sm" onclick="GD('${k}',${i})">✕</button></div>`).join('')}<p><button class="btn o sm" onclick="GA('${k}')">+ Add choice</button></p></div>`).join('');
+const SF=(l,k)=>`<label>${l}<input value="${e(S.set[k])}" oninput="S.set['${k}']=this.value;save()"></label>`,ST2=(k,t)=>`<label class="chip"><input type="checkbox" ${S.set[k]?'checked':''} onchange="S.set['${k}']=this.checked;save()">${t}</label>`;
+const AS=()=>`<div class="card pad"><h3>Delivery charges (Rs.)</h3>${S.set.del.map((z,i)=>`<div class="ar"><input value="${e(z[0])}" oninput="S.set.del[${i}][0]=this.value;save()"><input type="number" value="${z[1]}" oninput="S.set.del[${i}][1]=+this.value;save()"></div>`).join('')}</div>
+<div class="card pad"><h3>Payment &amp; collection</h3><div class="chs">${ST2('cod','Allow cash on delivery')}${ST2('shopcash','Allow cash at shop')}${ST2('other','Allow other collection arrangement')}</div>${SF('Other collection name','otherName')}${SF('Shop collection instructions','pickup')}</div>
+<div class="card pad"><h3>Shop details</h3>${SF('Address','addr')}${SF('Opening hours','hours')}${SF('Phone','phone')}${SF('WhatsApp number (country code, no +)','wa')}${SF('Special offer banner on home page','offer')}<label>Message-on-cake price (Rs.)<input type="number" value="${S.set.msg}" oninput="S.set.msg=+this.value;save()"></label></div>
+<button class="btn o" onclick="if(this.dataset.s){S=seed();save();render()}else{this.dataset.s=1;this.textContent='Click again – this erases ALL your changes and orders'}">Reset to sample data</button>`;
+go();
+</script></body></html>
