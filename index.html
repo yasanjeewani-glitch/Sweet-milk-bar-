@@ -132,9 +132,9 @@ cloudReady=true;try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}if(R==='
 const pf=id=>S.products.find(p=>p.id==id),wa=()=>'https://wa.me/'+S.set.wa;
 const CATS=[['cakes','Cakes','🎂'],['cupcakes','Cupcakes','🧁'],['desserts','Brownies & Desserts','🍫'],['drinks','Drinks','🥤']];
 const BG={cakes:'linear-gradient(135deg,#f6e3b4,#e9b949)',cupcakes:'linear-gradient(135deg,#fbd9e2,#f3b3c6)',desserts:'linear-gradient(135deg,#e9d2bd,#b98a64)',drinks:'linear-gradient(135deg,#d6ecdf,#8fc7a5)'};
-const ST=['Pending','Confirmed','Preparing','Ready','Out for Delivery','Completed','Cancelled'],PL={online:'Online payment (gateway not connected yet)',cod:'Cash on delivery',shop:'Cash at shop'};
+const ST=['Pending','Confirmed','Preparing','Ready','Out for Delivery','Completed','Cancelled'],PL={online:'Online payment (temporarily disabled)',cod:'Cash on delivery',shop:'Cash at shop'};
 const MD=()=>({d:'Home delivery',p:'Collect from our shop',o:S.set.otherName});
-let R='home',SUB='',SUBS=[],ADM=0,AT='orders',DONE=null,c,PR,EI=null,CO={mode:'d',zone:0,pay:'online',name:'',phone:'',addr:'',ins:'',loc:''};
+let R='home',SUB='',SUBS=[],ADM=0,AT='orders',DONE=null,c,PR,EI=null,CO={mode:'d',zone:0,pay:'cod',name:'',phone:'',addr:'',ins:'',loc:''};
 const toast=m=>{const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
 let soundOn=localStorage.getItem('smbSound')==='on',audioCtx=null;
 function paintSound(){const b=$('#soundToggle');if(b){b.textContent=soundOn?'🔊 Sound on':'🔇 Sound off';b.setAttribute('aria-pressed',String(soundOn))}}
@@ -204,7 +204,7 @@ const Q=(i,d)=>{S.cart[i].qty=Math.max(1,S.cart[i].qty+d);save();render()},RM=i=
 function cart(){const ls=S.cart.map((c,i)=>({c,i,r:cl(c)})).filter(x=>x.r);if(!ls.length)return`<div class="w"><h1>Your cart</h1><p class="lead">Your cart is empty.</p><a class="btn big" href="#products">Browse products</a></div>`;
 return`<div class="w"><h1>Your cart</h1>${ls.map(({c,i,r})=>`<div class="card pad ci"><div class="pimg" style="background:${BG[r.p.cat]}">${r.p.img?`<img src="${r.p.img}" alt="">`:r.p.emo}</div><div class="grow"><h3>${e(r.p.name)}</h3><p class="mu">${e(summ(r.p,c))}</p><div class="mu"><small>${r.k.L.map(x=>e(x[0])+' '+fmt(x[1])).join('<br>')}</small></div>${c.note?`<p class="mu">Note: ${e(c.note)}</p>`:''}</div><div class="r"><div class="qty"><button onclick="Q(${i},-1)">−</button><b>${c.qty}</b><button onclick="Q(${i},1)">+</button></div><p><b>${fmt(r.t)}</b></p><button class="btn o sm" onclick="openP('${c.pid}',${i})">Edit</button> <button class="btn o sm" onclick="RM(${i})">Remove</button></div></div>`).join('')}
 <h2>Total: ${fmt(sub())}</h2><p class="mu">Delivery charge is added at checkout.</p><div class="row"><a class="btn o big" href="#products">Keep shopping</a><a class="btn big" href="#checkout">Checkout</a></div></div>`}
-const payOpts=()=>{const a=['online'];if(CO.mode=='d'&&S.set.cod)a.push('cod');if(CO.mode!='d'&&S.set.shopcash)a.push('shop');return a},fixPay=()=>{if(!payOpts().includes(CO.pay))CO.pay='online'};
+const payOpts=()=>{const a=[];if(CO.mode=='d'&&S.set.cod)a.push('cod');if(CO.mode!='d'&&S.set.shopcash)a.push('shop');return a},fixPay=()=>{if(!payOpts().includes(CO.pay))CO.pay=payOpts()[0]||'cod'};
 const F=k=>`oninput="CO.${k}=this.value"`;
 function checkout(){if(DONE){const o=DONE;return`<div class="w"><h1>✅ Thank you, ${e(o.name)}!</h1><p class="lead">Order <b>${o.id}</b> received (preview – saved in this browser only).</p><div class="card pad"><p>Order status: <b>${o.status}</b><br>Payment status: <b>${o.ps}</b> – ${PL[o.pay]}<br>${e(MD()[o.mode])}<br>Total: <b>${fmt(o.total)}</b></p>${o.pay=='online'?'<p class="warn">No money was taken. Online payment is not connected yet.</p>':''}</div><a class="btn big" href="#home">Back to home</a></div>`}
 const ls=S.cart.map(c=>({c,r:cl(c)})).filter(x=>x.r);if(!ls.length)return`<div class="w"><h1>Checkout</h1><p class="lead">Your cart is empty.</p><a class="btn big" href="#products">Browse products</a></div>`;fixPay();
